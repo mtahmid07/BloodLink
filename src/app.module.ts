@@ -2,6 +2,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
+import { AuthCoreModule } from './auth-core/auth-core.module.js';
 
 @Module({
   imports: [
@@ -15,6 +16,7 @@ import { AppService } from './app.service.js';
       autoLoadEntities: true,
       synchronize: true,
     }),
+    AuthCoreModule,
   ],
   controllers: [AppController],
   providers: [AppService],
