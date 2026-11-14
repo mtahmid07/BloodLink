@@ -7,7 +7,9 @@ export class PasswordService {
   constructor(private readonly config: ConfigService) {}
 
   async hash(plain: string): Promise<string> {
-    const saltRounds = Number(this.config.get<string>('BCRYPT_SALT_ROUNDS') ?? 10);
+    const saltRounds = Number(
+      this.config.get<string>('BCRYPT_SALT_ROUNDS') ?? 10,
+    );
     return bcrypt.hash(plain, saltRounds);
   }
 
