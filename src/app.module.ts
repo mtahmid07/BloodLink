@@ -3,6 +3,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { AbuseReportsModule } from './abuse-reports/abuse-reports.module';
+import { HospitalsModule } from './hospitals/hospitals.module'; 
 import { User } from './users/entities/user.entity';
 import { Hospital } from './hospitals/entities/hospital.entity';
 import { HospitalStaff } from './hospitals/entities/hospital-staff.entity';
@@ -16,14 +17,15 @@ dotenv.config();
     TypeOrmModule.forRoot({
       type: 'postgres',
       host: process.env.DB_HOST || 'localhost',
-      port: Number(process.env.DB_PORT) || 5010,
+      port: Number(process.env.DB_PORT) || 5432,
       username: process.env.DB_USERNAME || 'postgres',
       password: process.env.DB_PASSWORD || 'postgres',
       database: process.env.DB_NAME || 'bloodlink',
-      entities: [User, Hospital, HospitalStaff, AbuseReport], // <-- সুনির্দিষ্টভাবে সব এনটিটি এখানে বলে দিতে হবে
+      entities: [User, Hospital, HospitalStaff, AbuseReport],
       synchronize: false,
     }),
     AbuseReportsModule,
+    HospitalsModule, 
   ],
   controllers: [AppController],
   providers: [AppService],
