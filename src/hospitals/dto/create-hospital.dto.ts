@@ -1,4 +1,4 @@
-import { IsNotEmpty, IsString, IsEmail, IsOptional } from 'class-validator';
+import { IsNotEmpty, IsString } from 'class-validator';
 
 export class CreateHospitalDto {
   @IsNotEmpty()
@@ -7,11 +7,11 @@ export class CreateHospitalDto {
 
   @IsNotEmpty()
   @IsString()
-  address!: string;
+  city!: string; 
 
   @IsNotEmpty()
   @IsString()
-  city!: string;
+  address!: string;
 
   @IsNotEmpty()
   @IsString()
@@ -19,9 +19,5 @@ export class CreateHospitalDto {
 
   @IsNotEmpty()
   @IsString()
-  licenseNo!: string; 
-
-  @IsOptional()
-  @IsEmail()
-  email?: string;
+  license_no!: string;
 }
