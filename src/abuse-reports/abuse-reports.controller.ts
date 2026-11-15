@@ -1,4 +1,4 @@
-import { Controller, Param, Patch, Body, ParseIntPipe } from '@nestjs/common';
+import { Controller, Param, Patch, Body, ParseIntPipe, Post } from '@nestjs/common';
 import { AbuseReportsService } from './abuse-reports.service';
 import { ResolveAbuseReportDto } from './dto/resolve-abuse-report.dto';
 
@@ -6,7 +6,7 @@ import { ResolveAbuseReportDto } from './dto/resolve-abuse-report.dto';
 export class AbuseReportsController {
   constructor(private readonly abuseReportsService: AbuseReportsService) {}
 
-  @Patch(':id/resolve')
+  @Post(':id/resolve')
   async resolveReport(
     @Param('id', ParseIntPipe) id: number,
     @Body() dto: ResolveAbuseReportDto,

@@ -20,7 +20,8 @@ export class AbuseReportsService {
 
     report.status = dto.status;
     report.resolutionNote = dto.resolutionNote;
-    report.resolvedBy = adminId;
+
+    report.resolvedBy = adminId; 
 
     return await this.abuseReportRepository.save(report);
   }

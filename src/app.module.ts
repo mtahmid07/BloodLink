@@ -1,9 +1,30 @@
 import { Module } from '@nestjs/common';
-import { AppController } from './app.controller.js';
-import { AppService } from './app.service.js';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { AppController } from './app.controller';
+import { AppService } from './app.service';
+import { AbuseReportsModule } from './abuse-reports/abuse-reports.module';
+import { User } from './users/entities/user.entity';
+import { Hospital } from './hospitals/entities/hospital.entity';
+import { HospitalStaff } from './hospitals/entities/hospital-staff.entity';
+import { AbuseReport } from './abuse-reports/entities/abuse-report.entity';
+import * as dotenv from 'dotenv';
+
+dotenv.config();
 
 @Module({
-  imports: [],
+  imports: [
+    TypeOrmModule.forRoot({
+      type: 'postgres',
+      host: process.env.DB_HOST || 'localhost',
+      port: Number(process.env.DB_PORT) || 5010,
+      username: process.env.DB_USERNAME || 'postgres',
+      password: process.env.DB_PASSWORD || 'postgres',
+      database: process.env.DB_NAME || 'bloodlink',
+      entities: [User, Hospital, HospitalStaff, AbuseReport], // <-- সুনির্দিষ্টভাবে সব এনটিটি এখানে বলে দিতে হবে
+      synchronize: false,
+    }),
+    AbuseReportsModule,
+  ],
   controllers: [AppController],
   providers: [AppService],
 })
