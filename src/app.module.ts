@@ -17,6 +17,8 @@ import { BloodInventory } from './blood-inventory/entities/blood-inventory.entit
 import { Donation } from './donations/entities/donation.entity';
 import { DonorProfile } from './donors/entities/donor-profile.entity';
 import { AuditLog } from './audit-logs/entities/audit-log.entity';
+import { AuditLogsModule } from './audit-logs/audit-logs.module';
+
 
 import * as dotenv from 'dotenv';
 dotenv.config();
@@ -49,6 +51,7 @@ dotenv.config();
     DonorsModule,
     BloodRequestsModule,
     BloodInventoryModule, 
+    AuditLogsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

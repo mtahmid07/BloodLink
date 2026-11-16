@@ -6,11 +6,11 @@ export class AuditLog {
   id!: number;
 
   @Column()
+  userId!: number;
+
+  @Column()
   action!: string;
 
-  @Column({ nullable: true })
-  performedBy!: string;
-
   @CreateDateColumn()
-  createdAt!: Date;
+  timestamp!: Date;
 }
