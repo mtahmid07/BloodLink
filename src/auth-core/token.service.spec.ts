@@ -2,6 +2,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import { TokenService } from './token.service.js';
+import { Role } from '../db/index.js';
 
 describe('TokenService', () => {
   let service: TokenService;
@@ -27,12 +28,12 @@ describe('TokenService', () => {
   });
 
   it('should sign a token with sub and role in the payload', async () => {
-    await service.sign({ id: 5, role: 'HOSPITAL_STAFF' });
-    expect(signedPayload).toEqual({ sub: 5, role: 'HOSPITAL_STAFF' });
+    await service.sign({ id: 5, role: Role.HOSPITAL_STAFF });
+    expect(signedPayload).toEqual({ sub: 5, role: Role.HOSPITAL_STAFF });
   });
 
   it('should return the access token and its expiry', async () => {
-    const result = await service.sign({ id: 5, role: 'HOSPITAL_STAFF' });
+    const result = await service.sign({ id: 5, role: Role.HOSPITAL_STAFF });
     expect(result).toEqual({ accessToken: 'fake.jwt.token', expiresIn: '1h' });
   });
 });

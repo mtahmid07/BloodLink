@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
+import { Role } from '../db/index.js';
 
 @Injectable()
 export class TokenService {
@@ -11,7 +12,7 @@ export class TokenService {
 
   async sign(user: {
     id: number;
-    role: string;
+    role: Role;
   }): Promise<{ accessToken: string; expiresIn: string }> {
     const accessToken = await this.jwt.signAsync({
       sub: user.id,
