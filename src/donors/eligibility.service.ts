@@ -11,8 +11,6 @@ export class EligibilityService {
     const lastDonation = new Date(lastDonationDate);
     const diffTime = Math.abs(today.getTime() - lastDonation.getTime());
     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-
-   
     const requiredDays = 90;
 
     if (diffDays >= requiredDays) {

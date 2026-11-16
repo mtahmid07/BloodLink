@@ -4,8 +4,10 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { AbuseReportsModule } from './abuse-reports/abuse-reports.module';
 import { HospitalsModule } from './hospitals/hospitals.module';
+import { DonorsModule } from './donors/donors.module';
+import { BloodRequestsModule } from './blood-requests/blood-requests.module'; 
 
-// নতুন এনটিটিগুলো ইমপোর্ট করা হলো
+
 import { User } from './users/entities/user.entity';
 import { Hospital } from './hospitals/entities/hospital.entity';
 import { HospitalStaff } from './hospitals/entities/hospital-staff.entity';
@@ -29,14 +31,13 @@ dotenv.config();
       username: process.env.DB_USERNAME || 'postgres',
       password: process.env.DB_PASSWORD || 'postgres',
       database: process.env.DB_NAME || 'bloodlink',
-      // সব এনটিটি একসাথে এখানে বলে দিতে হবে
       entities: [
         User,
         Hospital,
         HospitalStaff,
         AbuseReport,
         Patient,
-        BloodRequest,
+        BloodRequest, 
         BloodInventory,
         Donation,
         DonorProfile,
@@ -46,6 +47,8 @@ dotenv.config();
     }),
     AbuseReportsModule,
     HospitalsModule,
+    DonorsModule,
+    BloodRequestsModule, 
   ],
   controllers: [AppController],
   providers: [AppService],
