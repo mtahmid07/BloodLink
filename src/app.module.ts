@@ -5,9 +5,8 @@ import { AppService } from './app.service';
 import { AbuseReportsModule } from './abuse-reports/abuse-reports.module';
 import { HospitalsModule } from './hospitals/hospitals.module';
 import { DonorsModule } from './donors/donors.module';
-import { BloodRequestsModule } from './blood-requests/blood-requests.module'; 
-
-
+import { BloodRequestsModule } from './blood-requests/blood-requests.module';
+import { BloodInventoryModule } from './blood-inventory/blood-inventory.module'; 
 import { User } from './users/entities/user.entity';
 import { Hospital } from './hospitals/entities/hospital.entity';
 import { HospitalStaff } from './hospitals/entities/hospital-staff.entity';
@@ -37,8 +36,8 @@ dotenv.config();
         HospitalStaff,
         AbuseReport,
         Patient,
-        BloodRequest, 
-        BloodInventory,
+        BloodRequest,
+        BloodInventory, 
         Donation,
         DonorProfile,
         AuditLog,
@@ -48,7 +47,8 @@ dotenv.config();
     AbuseReportsModule,
     HospitalsModule,
     DonorsModule,
-    BloodRequestsModule, 
+    BloodRequestsModule,
+    BloodInventoryModule, 
   ],
   controllers: [AppController],
   providers: [AppService],
