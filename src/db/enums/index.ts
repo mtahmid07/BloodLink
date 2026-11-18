@@ -1,4 +1,4 @@
-// Shared enums. Names match the PostgreSQL enum types in schema.sql.
+
 export enum Role { ADMIN = 'ADMIN', HOSPITAL_STAFF = 'HOSPITAL_STAFF', DONOR = 'DONOR', REQUESTER = 'REQUESTER' }
 export enum BloodGroup {
   A_POS = 'A+', A_NEG = 'A-', B_POS = 'B+', B_NEG = 'B-',

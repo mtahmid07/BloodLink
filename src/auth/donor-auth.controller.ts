@@ -4,13 +4,12 @@ import {
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { User, Role } from '../db/index.js';
-import { PasswordService, TokenService } from './auth-core.js'; // Member 2's relay piece
+import { PasswordService, TokenService } from './auth-core.js'; 
 import { Public } from './public.decorator.js';
 import { DonorRegisterDto } from './dtos/donor-register.dto.js';
 import { LoginDto } from './dtos/login.dto.js';
 
-// Teacher's AuthController did: hash password -> save user; compare -> sign token.
-// Same flow here, split across PasswordService / TokenService.
+
 @Controller('auth')
 export class DonorAuthController {
   constructor(
@@ -24,20 +23,20 @@ export class DonorAuthController {
     const user = this.users.create({
       name: dto.name, email: dto.email, phone: dto.phone,
       passwordHash: await this.passwords.hash(dto.password),
-      role: Role.DONOR, // fixed here, never taken from the body
+      role: Role.DONOR, 
     });
-    const saved = await this.users.save(user); // duplicate email/phone -> 23505 -> 409 via the filter
+    const saved = await this.users.save(user); 
     return { id: saved.id, name: saved.name, email: saved.email, role: saved.role };
   }
 
   @Public() @Post('donor/login') @HttpCode(200)
   async login(@Body() dto: LoginDto) {
     const user = await this.users
-      .createQueryBuilder('u').addSelect('u.passwordHash') // passwordHash is select:false
+      .createQueryBuilder('u').addSelect('u.passwordHash') 
       .where('u.email = :email AND u.role = :role', { email: dto.email, role: Role.DONOR })
       .getOne();
     if (!user || !(await this.passwords.compare(dto.password, user.passwordHash)))
-      throw new UnauthorizedException('Invalid credentials'); // same message for both cases
+      throw new UnauthorizedException('Invalid credentials'); 
     if (!user.isActive) throw new ForbiddenException('Account is inactive');
     return this.tokens.sign(user);
   }

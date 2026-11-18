@@ -3,7 +3,6 @@ import type { Relation } from 'typeorm';
 import { User } from './user.entity.js';
 import { ReportReason, ReportStatus } from './enums/index.js';
 
-// One ACTIVE report per (reporter, target): partial unique index; self-report blocked by CHECK.
 @Entity('abuse_reports')
 @Index('uq_abuse_reports_active', ['reporterId', 'targetUserId'], { unique: true, where: `"status" IN ('OPEN','UNDER_REVIEW')` })
 export class AbuseReport {

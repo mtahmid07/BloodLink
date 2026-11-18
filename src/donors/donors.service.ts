@@ -8,7 +8,7 @@ import { EligibilityService } from './eligibility.service.js';
 
 @Injectable()
 export class DonorsService {
-  // Same pattern as the teacher's UsersService: inject the Repository.
+
   constructor(
     @InjectRepository(DonorProfile) private readonly repo: Repository<DonorProfile>,
     private readonly eligibility: EligibilityService,
@@ -17,7 +17,7 @@ export class DonorsService {
   async createMine(userId: number, dto: CreateDonorProfileDto) {
     const exists = await this.repo.findOne({ where: { userId } });
     if (exists) throw new ConflictException('You already have a donor profile'); // 409
-    const profile = this.repo.create({ ...dto, userId }); // userId from the token, never the body
+    const profile = this.repo.create({ ...dto, userId }); 
     return this.repo.save(profile);
   }
 
@@ -34,8 +34,8 @@ export class DonorsService {
 
   async removeMine(userId: number) {
     const p = await this.getMine(userId);
-    // TODO (needs other members' tables): 409 while a response is ACCEPTED
-    // or a camp registration is upcoming.
+   
+    
     await this.repo.remove(p);
   }
 
@@ -43,7 +43,6 @@ export class DonorsService {
     return this.eligibility.check(await this.getMine(userId));
   }
 
-  // Admin / Staff only: paginated list (playbook: page default 1, limit default 10, max 100)
   async findAll(page = 1, limit = 10, bloodGroup?: string, city?: string) {
     const take = Math.min(Math.max(limit, 1), 100);
     const where: Record<string, unknown> = {};

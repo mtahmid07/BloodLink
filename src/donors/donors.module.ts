@@ -9,6 +9,6 @@ import { EligibilityService } from './eligibility.service.js';
   imports: [TypeOrmModule.forFeature([DonorProfile])],
   controllers: [DonorsController],
   providers: [DonorsService, EligibilityService],
-  exports: [EligibilityService, TypeOrmModule], // other members need EligibilityService
+  exports: [EligibilityService, TypeOrmModule], 
 })
 export class DonorsModule {}
