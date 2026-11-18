@@ -37,14 +37,5 @@ export class DonorsController {
   eligibility(@Req() req: Request) { return this.donors.myEligibility((req.user as any).id); }
 
 
-  @Get() @Roles(Role.HOSPITAL_STAFF, Role.ADMIN)
-  findAll(
-    @Query('page') page?: string, @Query('limit') limit?: string,
-    @Query('bloodGroup') bloodGroup?: string, @Query('city') city?: string,
-  ) {
-    return this.donors.findAll(Number(page) || 1, Number(limit) || 10, bloodGroup, city);
-  }
 
-  @Get(':id') @Roles(Role.HOSPITAL_STAFF, Role.ADMIN)
-  findOne(@Param('id', ParseIntPipe) id: number) { return this.donors.findOne(id); }
 }
