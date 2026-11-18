@@ -8,6 +8,8 @@ import { InventoryModule } from './inventory/inventory.module.js';
 import { ConfigModule } from '@nestjs/config';
 import { StaffAuthModule } from './staff-auth/staff-auth.module.js';
 import { TempAuthModule } from './temp-auth/temp-auth.module.js';
+import { InventoryThresholdsModule } from './inventory-thresholds/inventory-thresholds.module.js';
+import { DonationCampsModule } from './donation-camps/donation-camps.module.js';
 
 @Module({
   imports: [
@@ -25,6 +27,8 @@ import { TempAuthModule } from './temp-auth/temp-auth.module.js';
     }),
     AuthCoreModule,
     InventoryModule,
+    InventoryThresholdsModule,
+    DonationCampsModule,
     StaffAuthModule,
     TempAuthModule,
   ],
