@@ -6,7 +6,7 @@ import {
 import { InjectRepository } from '@nestjs/typeorm';
 import { DataSource, Repository } from 'typeorm';
 import type { FindOptionsWhere } from 'typeorm';
-import { BloodInventory, LedgerType, Role } from '../db/index.js';
+import { BloodInventory, LedgerType } from '../db/index.js';
 import {
   assertHospitalAccess,
   type HospitalActor,
@@ -24,13 +24,9 @@ export class InventoryService {
     private readonly dataSource: DataSource,
   ) {}
 
-  async findAll(actor: HospitalActor, q: QueryInventoryDto) {
+    async findAll(q: QueryInventoryDto) {
     const where: FindOptionsWhere<BloodInventory> = {};
-    if (actor.role === Role.ADMIN) {
-      if (q.hospitalId !== undefined) where.hospitalId = q.hospitalId;
-    } else {
-      where.hospitalId = assertHospitalAccess(actor, q.hospitalId);
-    }
+    if (q.hospitalId !== undefined) where.hospitalId = q.hospitalId;
     if (q.bloodGroup) where.bloodGroup = q.bloodGroup;
     if (q.componentType) where.componentType = q.componentType;
 
@@ -52,12 +48,11 @@ export class InventoryService {
     };
   }
 
-  async findOne(id: number, actor: HospitalActor): Promise<BloodInventory> {
+    async findOne(id: number): Promise<BloodInventory> {
     const row = await this.inventoryRepo.findOne({ where: { id } });
     if (!row) {
       throw new NotFoundException('Inventory row not found');
     }
-    assertHospitalAccess(actor, row.hospitalId);
     return row;
   }
 
@@ -136,7 +131,8 @@ export class InventoryService {
   }
 
   async remove(id: number, actor: HospitalActor): Promise<void> {
-    const row = await this.findOne(id, actor);
+        const row = await this.findOne(id);
+    assertHospitalAccess(actor, row.hospitalId);
     if (row.unitsAvailable > 0) {
       throw new ConflictException(
         'Cannot delete inventory while units are still available',

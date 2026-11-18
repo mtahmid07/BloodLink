@@ -5,9 +5,13 @@ import { AppService } from './app.service.js';
 import { AuthCoreModule } from './auth-core/auth-core.module.js';
 import { ALL_ENTITIES } from './db/index.js';
 import { InventoryModule } from './inventory/inventory.module.js';
+import { ConfigModule } from '@nestjs/config';
+import { StaffAuthModule } from './staff-auth/staff-auth.module.js';
+import { TempAuthModule } from './temp-auth/temp-auth.module.js';
 
 @Module({
   imports: [
+    ConfigModule.forRoot({ isGlobal: true }),
     TypeOrmModule.forRoot({
       entities: ALL_ENTITIES,
       type: 'postgres',
@@ -21,6 +25,8 @@ import { InventoryModule } from './inventory/inventory.module.js';
     }),
     AuthCoreModule,
     InventoryModule,
+    StaffAuthModule,
+    TempAuthModule,
   ],
   controllers: [AppController],
   providers: [AppService],
