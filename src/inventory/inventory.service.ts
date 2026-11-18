@@ -6,7 +6,12 @@ import {
 import { InjectRepository } from '@nestjs/typeorm';
 import { DataSource, Repository } from 'typeorm';
 import type { FindOptionsWhere } from 'typeorm';
-import { BloodInventory, LedgerType } from '../db/index.js';
+import {
+  BloodInventory,
+  InventoryThreshold,
+  LedgerType,
+  Role,
+} from '../db/index.js';
 import {
   assertHospitalAccess,
   type HospitalActor,
@@ -24,7 +29,7 @@ export class InventoryService {
     private readonly dataSource: DataSource,
   ) {}
 
-    async findAll(q: QueryInventoryDto) {
+  async findAll(q: QueryInventoryDto) {
     const where: FindOptionsWhere<BloodInventory> = {};
     if (q.hospitalId !== undefined) where.hospitalId = q.hospitalId;
     if (q.bloodGroup) where.bloodGroup = q.bloodGroup;
@@ -48,7 +53,7 @@ export class InventoryService {
     };
   }
 
-    async findOne(id: number): Promise<BloodInventory> {
+  async findOne(id: number): Promise<BloodInventory> {
     const row = await this.inventoryRepo.findOne({ where: { id } });
     if (!row) {
       throw new NotFoundException('Inventory row not found');
@@ -131,7 +136,7 @@ export class InventoryService {
   }
 
   async remove(id: number, actor: HospitalActor): Promise<void> {
-        const row = await this.findOne(id);
+    const row = await this.findOne(id);
     assertHospitalAccess(actor, row.hospitalId);
     if (row.unitsAvailable > 0) {
       throw new ConflictException(
@@ -148,5 +153,43 @@ export class InventoryService {
       }
       throw e;
     }
+  }
+
+  async lowStock(actor: HospitalActor, hospitalId?: number) {
+    const qb = this.inventoryRepo
+      .createQueryBuilder('i')
+      .innerJoin(
+        InventoryThreshold,
+        't',
+        't.hospitalId = i.hospitalId AND t.bloodGroup = i.bloodGroup AND t.componentType = i.componentType',
+      )
+      .select('i.id', 'inventoryId')
+      .addSelect('i.hospitalId', 'hospitalId')
+      .addSelect('i.bloodGroup', 'bloodGroup')
+      .addSelect('i.componentType', 'componentType')
+      .addSelect('i.unitsAvailable', 'unitsAvailable')
+      .addSelect('t.minUnits', 'minUnits')
+      .where('i.unitsAvailable < t.minUnits')
+      .orderBy('i.id', 'ASC');
+
+    if (actor.role === Role.ADMIN) {
+      if (hospitalId !== undefined) {
+        qb.andWhere('i.hospitalId = :hospitalId', { hospitalId });
+      }
+    } else {
+      qb.andWhere('i.hospitalId = :hospitalId', {
+        hospitalId: assertHospitalAccess(actor, hospitalId),
+      });
+    }
+
+    const rows = await qb.getRawMany<{
+      inventoryId: number;
+      hospitalId: number;
+      bloodGroup: string;
+      componentType: string;
+      unitsAvailable: number;
+      minUnits: number;
+    }>();
+    return rows.map((r) => ({ ...r, shortage: r.minUnits - r.unitsAvailable }));
   }
 }

@@ -15,7 +15,7 @@ import {
 } from '@nestjs/common';
 import type { Request } from 'express';
 import { Role } from '../db/index.js';
-import type { HospitalActor } from '../common/utils/hospital-scope.js';
+import { actorOf } from '../common/utils/hospital-scope.js';
 import { TempJwtGuard } from '../temp-auth/temp-jwt.guard.js';
 import { TempRolesGuard } from '../temp-auth/temp-roles.guard.js';
 import { TempRoles } from '../temp-auth/temp-roles.decorator.js';
@@ -23,10 +23,6 @@ import { InventoryService } from './inventory.service.js';
 import { CreateInventoryDto } from './dtos/create-inventory.dto.js';
 import { AdjustInventoryDto } from './dtos/adjust-inventory.dto.js';
 import { QueryInventoryDto } from './dtos/query-inventory.dto.js';
-
-function actorOf(req: Request): HospitalActor {
-  return req.user as HospitalActor;
-}
 
 @Controller('blood-inventory')
 @UseGuards(TempJwtGuard, TempRolesGuard)
@@ -44,6 +40,16 @@ export class InventoryController {
   @TempRoles(Role.HOSPITAL_STAFF, Role.ADMIN)
   findAll(@Query() q: QueryInventoryDto) {
     return this.inventoryService.findAll(q);
+  }
+
+  @Get('low-stock')
+  @TempRoles(Role.HOSPITAL_STAFF, Role.ADMIN)
+  lowStock(
+    @Req() req: Request,
+    @Query('hospitalId', new ParseIntPipe({ optional: true }))
+    hospitalId?: number,
+  ) {
+    return this.inventoryService.lowStock(actorOf(req), hospitalId);
   }
 
   @Get(':id')
