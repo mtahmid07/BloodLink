@@ -37,7 +37,8 @@ export class DonorAuthController {
       .getOne();
     if (!user || !(await this.passwords.compare(dto.password, user.passwordHash)))
       throw new UnauthorizedException('Invalid credentials'); 
-    if (!user.isActive) throw new ForbiddenException('Account is inactive');
+    if (!user.isActive) 
+      throw new ForbiddenException('Account is inactive');
     return this.tokens.sign(user);
   }
 }

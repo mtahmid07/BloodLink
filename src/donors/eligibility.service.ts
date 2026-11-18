@@ -26,7 +26,7 @@ export class EligibilityService {
     return { eligible: reasons.length === 0, reasons, nextEligibleDate: next && next > now ? next : null };
   }
 
-  // Other members call this: it throws 409 when the donor is not eligible.
+
   assertEligible(p: DonorProfile, now = new Date()) {
     const r = this.check(p, now);
     if (!r.eligible) throw new ConflictException(r.reasons.join('; '));

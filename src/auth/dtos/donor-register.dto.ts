@@ -1,6 +1,6 @@
 import { IsEmail, IsNotEmpty, IsString, Matches, MaxLength, MinLength } from 'class-validator';
 
-// No role field, no key: registration is open and the role is fixed in the controller.
+
 export class DonorRegisterDto {
   @IsString() @IsNotEmpty() @MaxLength(100)
   name: string;
