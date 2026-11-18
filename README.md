@@ -7,10 +7,10 @@ Course project for CSC4161 (Advance Programming in Web Technology), built with N
 
 | Member | Role | Tables owned | Name |
 | ------ | ---- | ------------ | ---- |
-| Member 1 | ADMIN | users, hospitals, hospital_staff, abuse_reports | (name) |
-| Member 2 | HOSPITAL_STAFF | blood_inventory, inventory_thresholds, donation_camps, donations, inventory_transactions | (name) |
-| Member 3 | DONOR | donor_profiles, donor_locations, request_responses, camp_registrations | (name) |
-| Member 4 | REQUESTER | patients, blood_requests, request_notes, request_reviews | (name) |
+| Member 1 | ADMIN | users, hospitals, hospital_staff, abuse_reports | Torikul |
+| Member 2 | HOSPITAL_STAFF | blood_inventory, inventory_thresholds, donation_camps, donations, inventory_transactions | Tahmid |
+| Member 3 | DONOR | donor_profiles, donor_locations, request_responses, camp_registrations | Mahin |
+| Member 4 | REQUESTER | patients, blood_requests, request_notes, request_reviews | Frank |
 
 ## Requirements
 
