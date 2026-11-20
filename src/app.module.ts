@@ -10,6 +10,7 @@ import { StaffAuthModule } from './staff-auth/staff-auth.module.js';
 import { TempAuthModule } from './temp-auth/temp-auth.module.js';
 import { InventoryThresholdsModule } from './inventory-thresholds/inventory-thresholds.module.js';
 import { DonationCampsModule } from './donation-camps/donation-camps.module.js';
+import { DonationsModule } from './donations/donations.module.js';
 
 @Module({
   imports: [
@@ -29,6 +30,7 @@ import { DonationCampsModule } from './donation-camps/donation-camps.module.js';
     InventoryModule,
     InventoryThresholdsModule,
     DonationCampsModule,
+    DonationsModule,
     StaffAuthModule,
     TempAuthModule,
   ],
