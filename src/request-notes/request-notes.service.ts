@@ -47,7 +47,7 @@ export class RequestNotesService {
   async findOne(id: number): Promise<RequestNote> {
     const requestNote = await this.requestNoteRepository.findOne({
       where: { id },
-      relations: ['bloodRequest'],
+      relations: { bloodRequest: true },
     });
     if (!requestNote) {
       throw new NotFoundException(`Request note with ID ${id} not found`);

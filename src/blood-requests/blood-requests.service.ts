@@ -61,7 +61,7 @@ export class BloodRequestsService {
   async findOne(id: number): Promise<BloodRequest> {
     const bloodRequest = await this.bloodRequestRepository.findOne({
       where: { id },
-      relations: ['patient'],
+      relations: { patient: true }
     });
     if (!bloodRequest) {
       throw new NotFoundException(`Blood request with ID ${id} not found`);

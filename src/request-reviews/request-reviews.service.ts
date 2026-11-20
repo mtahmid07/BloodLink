@@ -51,7 +51,7 @@ export class RequestReviewsService {
   async findOne(id: number): Promise<RequestReview> {
     const requestReview = await this.requestReviewRepository.findOne({
       where: { id },
-      relations: ['bloodRequest'],
+      relations: { bloodRequest: true },
     });
     if (!requestReview) {
       throw new NotFoundException(`Request review with ID ${id} not found`);

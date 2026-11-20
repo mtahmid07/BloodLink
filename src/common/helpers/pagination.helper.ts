@@ -1,34 +1,36 @@
-import { ApiPropertyOptional } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
-import { IsInt, IsOptional, Max, Min } from 'class-validator';
+import { ObjectLiteral, SelectQueryBuilder } from 'typeorm';
 
-export class PaginationQueryDto {
-  @ApiPropertyOptional({ default: 1 })
-  @IsOptional()
-  @Type(() => Number)
-  @IsInt()
-  @Min(1)
-  page: number = 1;
-
-  @ApiPropertyOptional({ default: 10 })
-  @IsOptional()
-  @Type(() => Number)
-  @IsInt()
-  @Min(1)
-  @Max(100)
-  limit: number = 10;
+export interface PaginationResult<T> {
+  data: T[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
 }
 
-export const paginate = <T>(
-  items: T[],
-  total: number,
+export class PaginationQueryDto {
+  page?: number = 1;
+  limit?: number = 10;
+}
+
+export async function paginate<T extends ObjectLiteral>(
+  queryBuilder: SelectQueryBuilder<T>,
   q: PaginationQueryDto,
-) => ({
-  data: items,
-  meta: {
-    page: q.page,
-    limit: q.limit,
+): Promise<PaginationResult<T>> {
+  const page = q.page && q.page > 0 ? Number(q.page) : 1;
+  const limit = q.limit && q.limit > 0 ? Number(q.limit) : 10;
+  const skip = (page - 1) * limit;
+
+  const [data, total] = await queryBuilder
+    .skip(skip)
+    .take(limit)
+    .getManyAndCount();
+
+  return {
+    data,
     total,
-    totalPages: Math.ceil(total / q.limit),
-  },
-});
+    page,
+    limit,
+    totalPages: Math.ceil(total / limit),
+  };
+}

@@ -12,7 +12,7 @@ import { RequestReviewsModule } from './request-reviews/request-reviews.module';
     TypeOrmModule.forRoot({
       type: 'postgres', // অথবা তোমার প্রজেক্টের ডাটাবেজ টাইপ অনুযায়ী (mysql/sqlite ইত্যাদি)
       host: process.env.DB_HOST || 'localhost',
-      port: parseInt(process.env.DB_PORT, 10) || 5432,
+      port: parseInt(process.env.DB_PORT || '5432', 10),
       username: process.env.DB_USER || 'postgres',
       password: process.env.DB_PASSWORD || 'postgres',
       database: process.env.DB_NAME || 'bloodlink',
