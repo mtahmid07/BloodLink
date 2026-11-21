@@ -1,11 +1,11 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { RequestReview } from './entities/request-review.entity';
+import { RequestReview } from '../db/index.js';
 import { CreateRequestReviewDto } from './dto/create-request-review.dto';
 import { UpdateRequestReviewDto } from './dto/update-request-review.dto';
 import { FilterRequestReviewDto } from './dto/filter-request-review.dto';
-import { BloodRequest } from '../blood-requests/entities/blood-request.entity';
+import { BloodRequest } from '../db/index.js';
 import { paginate, PaginationResult } from '../common/helpers/pagination.helper';
 
 @Injectable()
@@ -51,7 +51,7 @@ export class RequestReviewsService {
   async findOne(id: number): Promise<RequestReview> {
     const requestReview = await this.requestReviewRepository.findOne({
       where: { id },
-      relations: { bloodRequest: true },
+      relations: { request: true },
     });
     if (!requestReview) {
       throw new NotFoundException(`Request review with ID ${id} not found`);

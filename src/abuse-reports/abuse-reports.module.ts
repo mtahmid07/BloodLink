@@ -2,7 +2,7 @@ import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AbuseReportsController } from './abuse-reports.controller';
 import { AbuseReportsService } from './abuse-reports.service';
-import { AbuseReport } from './entities/abuse-report.entity';
+import { AbuseReport } from '../db/index.js';
 
 @Module({
   imports: [TypeOrmModule.forFeature([AbuseReport])],

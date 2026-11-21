@@ -2,8 +2,8 @@ import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { RequestNotesService } from './request-notes.service';
 import { RequestNotesController } from './request-notes.controller';
-import { RequestNote } from './entities/request-note.entity';
-import { BloodRequest } from '../blood-requests/entities/blood-request.entity';
+import { RequestNote } from '../db/index.js';
+import { BloodRequest } from '../db/index.js';
 
 @Module({
   imports: [TypeOrmModule.forFeature([RequestNote, BloodRequest])],

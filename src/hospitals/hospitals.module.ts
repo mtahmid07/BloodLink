@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { Hospital } from './entities/hospital.entity';
+import { Hospital } from '../db/index.js';
 import { HospitalsService } from './hospitals.service';
 import { HospitalsController } from './hospitals.controller';
 

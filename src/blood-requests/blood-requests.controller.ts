@@ -14,7 +14,7 @@ import { CreateBloodRequestDto } from './dto/create-blood-request.dto';
 import { UpdateBloodRequestDto } from './dto/update-blood-request.dto';
 import { FilterBloodRequestDto } from './dto/filter-blood-request.dto';
 import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
-import { BloodRequest } from './entities/blood-request.entity';
+import { BloodRequest } from '../db/index.js';
 
 @ApiTags('Blood Requests')
 @Controller('blood-requests')

@@ -1,7 +1,7 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { IsOptional, IsString, IsEnum } from 'class-validator';
 import { PaginationQueryDto } from '../../common/helpers/pagination.helper';
-import { RequestUrgency, RequestStatus } from '../entities/blood-request.entity';
+import { Urgency, RequestStatus } from '../../db/index.js';
 
 export class FilterBloodRequestDto extends PaginationQueryDto {
   @ApiPropertyOptional({ example: 'O+' })
@@ -9,10 +9,10 @@ export class FilterBloodRequestDto extends PaginationQueryDto {
   @IsString()
   bloodGroup?: string;
 
-  @ApiPropertyOptional({ enum: RequestUrgency })
+  @ApiPropertyOptional({ enum: Urgency })
   @IsOptional()
-  @IsEnum(RequestUrgency)
-  urgency?: RequestUrgency;
+  @IsEnum(Urgency)
+  urgency?: Urgency;
 
   @ApiPropertyOptional({ enum: RequestStatus })
   @IsOptional()

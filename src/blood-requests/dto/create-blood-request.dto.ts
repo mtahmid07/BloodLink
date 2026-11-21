@@ -1,6 +1,6 @@
 import { IsString, IsNotEmpty, IsOptional, IsInt, IsEnum, IsDateString, Min } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { RequestUrgency, RequestStatus } from '../entities/blood-request.entity';
+import { Urgency, RequestStatus } from '../../db/index.js';
 
 export class CreateBloodRequestDto {
   @ApiProperty({ example: 'O+' })
@@ -14,12 +14,12 @@ export class CreateBloodRequestDto {
   @IsOptional()
   unitsRequired?: number;
 
-  @ApiProperty({ enum: RequestUrgency, example: RequestUrgency.HIGH })
-  @IsEnum(RequestUrgency)
+  @ApiProperty({ enum: Urgency, example: Urgency.URGENT })
+  @IsEnum(Urgency)
   @IsOptional()
-  urgency?: RequestUrgency;
+  urgency?: Urgency;
 
-  @ApiProperty({ enum: RequestStatus, example: RequestStatus.PENDING })
+  @ApiProperty({ enum: RequestStatus, example: RequestStatus.PENDING_VERIFICATION })
   @IsEnum(RequestStatus)
   @IsOptional()
   status?: RequestStatus;

@@ -14,7 +14,7 @@ import { CreatePatientDto } from './dto/create-patient.dto';
 import { UpdatePatientDto } from './dto/update-patient.dto';
 import { FilterPatientDto } from './dto/filter-patient.dto';
 import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
-import { Patient } from './entities/patient.entity';
+import { Patient } from '../db/index.js';
 
 @ApiTags('Patients')
 @Controller('patients')

@@ -1,11 +1,10 @@
 import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { BloodRequest } from './entities/blood-request.entity';
+import { BloodRequest, BloodGroup, Patient } from '../db/index.js';
 import { CreateBloodRequestDto } from './dto/create-blood-request.dto';
 import { UpdateBloodRequestDto } from './dto/update-blood-request.dto';
 import { FilterBloodRequestDto } from './dto/filter-blood-request.dto';
-import { Patient } from '../patients/entities/patient.entity';
 import { paginate, PaginationResult } from '../common/helpers/pagination.helper';
 
 @Injectable()
@@ -25,7 +24,10 @@ export class BloodRequestsService {
       throw new NotFoundException(`Patient with ID ${createDto.patientId} not found`);
     }
 
-    const bloodRequest = this.bloodRequestRepository.create(createDto);
+    const bloodRequest = this.bloodRequestRepository.create({
+      ...createDto,
+      bloodGroup: createDto.bloodGroup as BloodGroup,
+    });
     return await this.bloodRequestRepository.save(bloodRequest);
   }
 
@@ -61,7 +63,7 @@ export class BloodRequestsService {
   async findOne(id: number): Promise<BloodRequest> {
     const bloodRequest = await this.bloodRequestRepository.findOne({
       where: { id },
-      relations: { patient: true }
+      relations: { patient: true },
     });
     if (!bloodRequest) {
       throw new NotFoundException(`Blood request with ID ${id} not found`);

@@ -14,7 +14,7 @@ import { CreateRequestReviewDto } from './dto/create-request-review.dto';
 import { UpdateRequestReviewDto } from './dto/update-request-review.dto';
 import { FilterRequestReviewDto } from './dto/filter-request-review.dto';
 import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
-import { RequestReview } from './entities/request-review.entity';
+import { RequestReview } from '../db/index.js';
 
 @ApiTags('Request Reviews')
 @Controller('request-reviews')

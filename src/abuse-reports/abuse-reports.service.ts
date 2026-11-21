@@ -1,7 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { AbuseReport } from './entities/abuse-report.entity';
+import { AbuseReport } from '../db/index.js';
 import { ResolveAbuseReportDto } from './dto/resolve-abuse-report.dto';
 
 @Injectable()
@@ -21,7 +21,7 @@ export class AbuseReportsService {
     report.status = dto.status;
     report.resolutionNote = dto.resolutionNote;
 
-    report.resolvedBy = adminId; 
+    report.resolvedById = adminId;
 
     return await this.abuseReportRepository.save(report);
   }

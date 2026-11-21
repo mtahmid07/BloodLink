@@ -1,5 +1,5 @@
 import { IsEnum, IsNotEmpty, IsString } from 'class-validator';
-import { ReportStatus } from '../entities/abuse-report.entity';
+import { ReportStatus } from '../../db/index.js';
 
 export class ResolveAbuseReportDto {
   @IsEnum(ReportStatus)

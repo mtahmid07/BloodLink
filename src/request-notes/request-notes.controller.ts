@@ -14,7 +14,7 @@ import { CreateRequestNoteDto } from './dto/create-request-note.dto';
 import { UpdateRequestNoteDto } from './dto/update-request-note.dto';
 import { FilterRequestNoteDto } from './dto/filter-request-note.dto';
 import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
-import { RequestNote } from './entities/request-note.entity';
+import { RequestNote } from '../db/index.js';
 
 @ApiTags('Request Notes')
 @Controller('request-notes')

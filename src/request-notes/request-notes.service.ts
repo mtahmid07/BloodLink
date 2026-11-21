@@ -1,11 +1,10 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { RequestNote } from './entities/request-note.entity';
+import { RequestNote, BloodRequest } from '../db/index.js';
 import { CreateRequestNoteDto } from './dto/create-request-note.dto';
 import { UpdateRequestNoteDto } from './dto/update-request-note.dto';
 import { FilterRequestNoteDto } from './dto/filter-request-note.dto';
-import { BloodRequest } from '../blood-requests/entities/blood-request.entity';
 import { paginate, PaginationResult } from '../common/helpers/pagination.helper';
 
 @Injectable()
@@ -25,7 +24,10 @@ export class RequestNotesService {
       throw new NotFoundException(`Blood request with ID ${createDto.bloodRequestId} not found`);
     }
 
-    const requestNote = this.requestNoteRepository.create(createDto);
+    const requestNote = this.requestNoteRepository.create({
+      ...createDto,
+      requestId: createDto.bloodRequestId,
+    });
     return await this.requestNoteRepository.save(requestNote);
   }
 
@@ -33,10 +35,10 @@ export class RequestNotesService {
     const { page, limit, bloodRequestId } = filterDto;
     const queryBuilder = this.requestNoteRepository
       .createQueryBuilder('note')
-      .leftJoinAndSelect('note.bloodRequest', 'bloodRequest');
+      .leftJoinAndSelect('note.request', 'request');
 
     if (bloodRequestId) {
-      queryBuilder.andWhere('note.bloodRequestId = :bloodRequestId', { bloodRequestId });
+      queryBuilder.andWhere('note.requestId = :bloodRequestId', { bloodRequestId });
     }
 
     queryBuilder.orderBy('note.createdAt', 'DESC');
@@ -47,7 +49,7 @@ export class RequestNotesService {
   async findOne(id: number): Promise<RequestNote> {
     const requestNote = await this.requestNoteRepository.findOne({
       where: { id },
-      relations: { bloodRequest: true },
+      relations: { request: true },
     });
     if (!requestNote) {
       throw new NotFoundException(`Request note with ID ${id} not found`);
@@ -65,6 +67,7 @@ export class RequestNotesService {
       if (!bloodRequest) {
         throw new NotFoundException(`Blood request with ID ${updateDto.bloodRequestId} not found`);
       }
+      requestNote.requestId = updateDto.bloodRequestId;
     }
 
     Object.assign(requestNote, updateDto);
