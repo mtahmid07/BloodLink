@@ -19,10 +19,13 @@ const dataSource = new DataSource({
   synchronize: false,
 });
 
-await dataSource.initialize();
-try {
-  await seedM2(dataSource);
-  console.log('Seed finished');
-} finally {
-  await dataSource.destroy();
+async function runSeed() {
+  await dataSource.initialize();
+  try {
+    await seedM2(dataSource);
+  } finally {
+    await dataSource.destroy();
+  }
 }
+
+void runSeed();

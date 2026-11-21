@@ -15,6 +15,10 @@ import { InventoryTransactionsModule } from './inventory-transactions/inventory-
 import { RequestFulfilmentModule } from './request-fulfilment/request-fulfilment.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { DonorsModule } from './donors/donors.module.js';
+import { PatientsModule } from './patients/patients.module.js';
+import { BloodRequestsModule } from './blood-requests/blood-requests.module.js';
+import { RequestNotesModule } from './request-notes/request-notes.module.js';
+import { RequestReviewsModule } from './request-reviews/request-reviews.module.js';
 
 @Module({
   imports: [
@@ -41,6 +45,10 @@ import { DonorsModule } from './donors/donors.module.js';
     TempAuthModule,
     AuthModule,
     DonorsModule,
+    PatientsModule,
+    BloodRequestsModule,
+    RequestNotesModule,
+    RequestReviewsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
