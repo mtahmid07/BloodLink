@@ -12,6 +12,7 @@ import { PasswordService } from '../auth-core/password.service.js';
 import { TokenService } from '../auth-core/token.service.js';
 import { StaffRegisterDto } from './dtos/staff-register.dto.js';
 import { StaffLoginDto } from './dtos/staff-login.dto.js';
+import { dbErrorCode } from '../common/utils/db-error.js';
 
 @Injectable()
 export class StaffAuthService {
@@ -70,7 +71,7 @@ export class StaffAuthService {
       };
     } catch (e) {
       await qr.rollbackTransaction();
-      if ((e as { code?: string }).code === '23505') {
+      if (dbErrorCode(e) === '23505') {
         throw new ConflictException('Email or phone is already registered');
       }
       throw e;

@@ -15,6 +15,7 @@ import {
 import { CreateCampDto } from './dtos/create-camp.dto.js';
 import { UpdateCampDto } from './dtos/update-camp.dto.js';
 import { QueryCampDto } from './dtos/query-camp.dto.js';
+import { dbErrorCode } from '../common/utils/db-error.js';
 
 @Injectable()
 export class DonationCampsService {
@@ -136,7 +137,7 @@ export class DonationCampsService {
     try {
       await this.campRepo.remove(camp);
     } catch (e) {
-      if ((e as { code?: string }).code === '23503') {
+      if (dbErrorCode(e) === '23503') {
         throw new ConflictException(
           'Camp is linked to other records and cannot be deleted',
         );

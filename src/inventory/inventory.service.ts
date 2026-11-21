@@ -20,6 +20,7 @@ import { recordLedger } from './ledger.helper.js';
 import { CreateInventoryDto } from './dtos/create-inventory.dto.js';
 import { AdjustInventoryDto } from './dtos/adjust-inventory.dto.js';
 import { QueryInventoryDto } from './dtos/query-inventory.dto.js';
+import { dbErrorCode } from '../common/utils/db-error.js';
 
 @Injectable()
 export class InventoryService {
@@ -146,7 +147,7 @@ export class InventoryService {
     try {
       await this.inventoryRepo.remove(row);
     } catch (e) {
-      if ((e as { code?: string }).code === '23503') {
+      if (dbErrorCode(e) === '23503') {
         throw new ConflictException(
           'Inventory has ledger history and cannot be deleted',
         );
